@@ -93,7 +93,6 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <div class="wrap" id="app" aria-live="polite"><p class="body">Loading your film…</p></div>
-<input type="file" id="cam" class="hide" accept="image/*" capture="user" aria-hidden="true" tabindex="-1">
 <input type="file" id="pick" class="hide" accept="image/*" aria-hidden="true" tabindex="-1">
 <script>
 {
@@ -145,7 +144,7 @@ const photo = (id, prompt, cap) => {
   const src = S.photos[id];
   const img = src ? `<img src="${src}" alt="${cap}" class="dev ${fresh[id] ? '' : 'done'}" data-dev="${id}">` : prompt;
   return `<div class="shot"><div class="print"><div class="ph">${img}</div><span class="cap">${cap}</span></div>
-    <button class="btn sec" data-a="shoot" data-id="${id}">${ICON.cam}${src ? 'Retake' : 'Take a photo with us'}</button></div>`;
+    <button class="btn sec" data-a="shoot" data-id="${id}">${ICON.cam}${src ? 'Change photo' : 'Take or upload a photo'}</button></div>`;
 };
 const warn = () => saveOk ? '' : `<p class="body">This phone isn't saving photos. Screenshot each print as you go.</p>`;
 
@@ -277,7 +276,6 @@ async function onFile(e) {
   try { S.photos[target] = await shrink(f); fresh[target] = true; save(); render(); }
   catch (err) { app.insertAdjacentHTML('beforeend', '<p class="body">That photo didn\'t load. Try another one.</p>'); }
 }
-document.getElementById('cam').addEventListener('change', onFile);
 document.getElementById('pick').addEventListener('change', onFile);
 
 async function rollImage() {
@@ -322,7 +320,7 @@ app.addEventListener('click', (e) => {
   if (a === 'yes') go(2);
   else if (a === 'next') go(S.step + 1);
   else if (a === 'back') go(S.step - 1);
-  else if (a === 'shoot') { target = b.dataset.id; document.getElementById('cam').click(); }
+  else if (a === 'shoot') { target = b.dataset.id; document.getElementById('pick').click(); }
   else if (a === 'upload') { target = b.dataset.id; document.getElementById('pick').click(); }
   else if (a === 'unlock') check();
   else if (a === 'saveroll') saveRoll();
